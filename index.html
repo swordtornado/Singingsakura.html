@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Website Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ffcccc, #ffe6e6); /* Soft pink background for lovey-dovey feel */
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            perspective: 1000px; /* For 3D effect */
+        }
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #tap-button {
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transform: rotateX(10deg) rotateY(10deg); /* 3D tilt */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        #tap-button:hover {
+            transform: rotateX(15deg) rotateY(15deg) scale(1.1);
+        }
+        #girl-animation {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateY(0deg);
+            animation: float 3s ease-in-out infinite;
+        }
+        #girl {
+            width: 200px;
+            height: 300px;
+            background: #ffe6e6;
+            border-radius: 50% 50% 30% 30%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255,105,180,0.5);
+        }
+        #headphones {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 50px;
+            background: #333;
+            border-radius: 50%;
+            border: 5px solid #ff69b4;
+        }
+        #text {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #ff1493;
+            font-weight: bold;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) rotateY(0deg) translateY(0px); }
+            50% { transform: translate(-50%, -50%) rotateY(10deg) translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background music (lovey-dovey ambient loop) -->
+    <audio id="bg-music" loop>
+        <source src="path/to/your/lovey-dovey-music.mp3" type="audio/mpeg">
+        <!-- Fallback: Replace with your audio file URL -->
+    </audio>
+
+    <!-- Love song (plays on tap) -->
+    <audio id="love-song">
+        <source src="path/to/your/love-song.mp3" type="audio/mpeg">
+        <!-- Fallback: Replace with your audio file URL, e.g., a free track like "Can't Help Falling in Love" -->
+    </audio>
+
+    <div id="container">
+        <button id="tap-button">Tap this</button>
+        <div id="girl-animation">
+            <div id="girl">
+                <div id="headphones"></div>
+            </div>
+            <div id="text">I love music</div>
+        </div>
+    </div>
+
+    <script>
+        const tapButton = document.getElementById('tap-button');
+        const girlAnimation = document.getElementById('girl-animation');
+        const bgMusic = document.getElementById('bg-music');
+        const loveSong = document.getElementById('love-song');
+
+        // Start background music on page load (may be blocked by browser)
+        window.addEventListener('load', () => {
+            bgMusic.play().catch(() => console.log('Autoplay blocked; user interaction needed.'));
+        });
+
+        // On tap: Hide button, show girl animation, play love song
+        tapButton.addEventListener('click', () => {
+            tapButton.style.display = 'none';
+            girlAnimation.style.display = 'block';
+            loveSong.play();
+        });
+    </script>
+</body>
+</html>
